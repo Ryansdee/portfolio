@@ -47,7 +47,7 @@ const projects: Project[] = [
     description:
       "Site et prise de rendez-vous en ligne pour un institut de beauté à Ixelles.",
     image: "/projects/palki.png",
-    url: "https://palki.netlify.app/",
+    url: "https://palki-beauty.netlify.app/",
     tags: ["Next.js", "Tailwind"],
   },
 ]
