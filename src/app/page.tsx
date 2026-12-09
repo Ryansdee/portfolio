@@ -1,34 +1,33 @@
-"use client"
-
-import { useState } from "react"
 import Navbar from "@/components/layout/Navbar"
 import Footer from "@/components/layout/Footer"
 import Hero from "@/components/sections/Hero"
-import Expertise from "@/components/sections/Expertise"
+import WebDev from "@/components/sections/WebDev"
 import Projects from "@/components/sections/Projects"
 import Pricing from "@/components/sections/Pricing"
+import Depannage from "@/components/sections/Depannage"
+import Reviews from "@/components/sections/Reviews"
 import Contact from "@/components/sections/Contact"
+import { getPublishedReviews } from "@/lib/reviews"
 
-export default function Home() {
-  const [selectedPlan, setSelectedPlan] = useState("")
+// Page statique régénérée au plus toutes les heures ; publier un avis la régénère tout de suite.
+export const revalidate = 3600
 
-  const handleSelectPlan = (planName: string) => {
-    setSelectedPlan(planName)
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
-  }
-
-  // Contact component may not have props typed for JSX; cast to any to allow passing defaultPlan
-  const ContactComponent: any = Contact
+export default async function Home() {
+  const reviews = await getPublishedReviews()
 
   return (
-    <main>
+    <>
       <Navbar />
-      <Hero />
-      <Expertise />
-      <Projects />
-      <Pricing />
-      <ContactComponent defaultPlan={selectedPlan} />
+      <main>
+        <Hero />
+        <WebDev />
+        <Projects />
+        <Pricing />
+        <Depannage />
+        <Reviews reviews={reviews} />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </>
   )
 }
