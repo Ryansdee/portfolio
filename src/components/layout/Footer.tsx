@@ -16,6 +16,7 @@ export default function Footer() {
 
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
           <Link href="/#web" className="hover:text-white">Sites web</Link>
+          <Link href="/#tarifs" className="hover:text-white">Tarifs</Link>
           <Link href="/#depannage" className="hover:text-white">Dépannage</Link>
           <Link href="/#contact" className="hover:text-white">Contact</Link>
           <a href="https://github.com/ryansdee" target="_blank" rel="noopener noreferrer" className="hover:text-white">GitHub</a>

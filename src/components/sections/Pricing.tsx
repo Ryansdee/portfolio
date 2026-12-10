@@ -1,19 +1,21 @@
 import Link from "next/link"
+import { Check } from "lucide-react"
+import SectionHeading from "@/components/ui/SectionHeading"
 
 const plans = [
   {
-    name: "Starter",
-    text: "Une landing page pour démarrer ou tester une idée.",
+    name: "Lancement",
+    text: "Une page ou trois pour démarrer ou tester une idée.",
     scope: ["1 à 3 pages", "Adapté au téléphone", "Formulaire de contact", "Référencement de base", "Mise en ligne incluse"],
   },
   {
-    name: "Business",
+    name: "Site complet",
     text: "Le site complet d'une entreprise qui veut se démarquer.",
     scope: ["Jusqu'à 8 pages", "Contenu modifiable par vous", "Animations soignées", "Référencement avancé", "Formulaires sur mesure"],
     highlight: true,
   },
   {
-    name: "E-commerce",
+    name: "Boutique en ligne",
     text: "Vendre en ligne ou proposer un service payant.",
     scope: ["Paiement Stripe", "Comptes clients", "Tableau de bord", "Emails automatiques"],
   },
@@ -28,16 +30,14 @@ export default function Pricing() {
   return (
     <section id="tarifs" className="scroll-mt-16 py-20 sm:py-24">
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
-        <div className="max-w-2xl mb-12">
-          <p className="font-display text-[16px] font-semibold text-clay mb-3">Formules</p>
-          <h2 className="font-display text-[36px] sm:text-[48px] leading-[1.05] font-bold tracking-[-0.025em] text-ink mb-5">
-            Un point de départ, puis un devis pour vous.
-          </h2>
-          <p className="text-[18px] leading-relaxed text-stone-700">
-            Chaque projet est différent. Ces formules donnent une idée de ce qui est compris ;
-            le prix final dépend de vos besoins, et vous le connaissez avant de vous engager.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrow="Formules"
+          title="Un point de départ, puis un devis pour vous."
+          className="max-w-2xl mb-12"
+        >
+          Chaque projet est différent. Ces formules donnent une idée de ce qui est compris ;
+          le prix final dépend de vos besoins, et vous le connaissez avant de vous engager.
+        </SectionHeading>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {plans.map((p) => (
@@ -47,17 +47,12 @@ export default function Pricing() {
                 p.highlight ? "bg-forest text-white border-forest" : "bg-white border-stone-200"
               }`}
             >
-              {p.highlight && (
-                <span className="self-start text-[12px] font-semibold bg-sun text-ink px-2.5 py-1 rounded-full mb-3 -mt-1">
-                  Le plus demandé
-                </span>
-              )}
               <h3 className="font-display text-[24px] font-bold tracking-tight mb-2">{p.name}</h3>
               <p className={`text-[15px] leading-relaxed mb-6 ${p.highlight ? "text-white/80" : "text-stone-600"}`}>{p.text}</p>
               <ul className={`space-y-2.5 text-[15px] mb-8 flex-1 ${p.highlight ? "text-white/90" : "text-stone-700"}`}>
                 {p.scope.map((s) => (
                   <li key={s} className="flex gap-2.5">
-                    <span className={p.highlight ? "text-sun" : "text-forest"}>✓</span>
+                    <Check size={18} className={`shrink-0 mt-0.5 ${p.highlight ? "text-sun" : "text-forest"}`} />
                     {s}
                   </li>
                 ))}

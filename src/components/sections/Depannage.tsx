@@ -1,5 +1,6 @@
 import { Gauge, MonitorSmartphone, Wifi, HardDrive, Wrench, Headset } from "lucide-react"
 import { interventions } from "@/data/interventions"
+import SectionHeading from "@/components/ui/SectionHeading"
 
 const services = [
   { icon: Gauge, title: "Ordinateur lent ou qui plante", text: "Nettoyage, virus, démarrage interminable, passage à un disque SSD." },
@@ -10,6 +11,9 @@ const services = [
   { icon: Headset, title: "Aide à distance", text: "Pour un souci logiciel, je prends la main sur votre écran avec votre accord." },
 ]
 
+/** Nombre d'interventions affichées dans le carnet. */
+const MAX_SHOWN = 5
+
 const dateFmt = new Intl.DateTimeFormat("fr-BE", { day: "numeric", month: "short" })
 
 function formatDate(iso: string) {
@@ -18,21 +22,19 @@ function formatDate(iso: string) {
 }
 
 export default function Depannage() {
-  const latest = [...interventions].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5)
+  const latest = [...interventions].sort((a, b) => b.date.localeCompare(a.date)).slice(0, MAX_SHOWN)
 
   return (
     <section id="depannage" className="scroll-mt-16 py-20 sm:py-24 bg-sun-soft">
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
-        <div className="max-w-2xl mb-12">
-          <p className="font-display text-[16px] font-semibold text-clay mb-3">Dépannage informatique</p>
-          <h2 className="font-display text-[36px] sm:text-[48px] leading-[1.05] font-bold tracking-[-0.025em] text-ink mb-5">
-            Votre ordinateur fait des siennes ?
-          </h2>
-          <p className="text-[18px] leading-relaxed text-stone-700">
-            Particuliers, indépendants, petites équipes. Je vous explique ce qui s&apos;est passé avec
-            des mots simples, et je ne remplace une pièce que si c&apos;est vraiment nécessaire.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrow="Dépannage informatique"
+          title="Votre ordinateur fait des siennes ?"
+          className="max-w-2xl mb-12"
+        >
+          Particuliers, indépendants, petites équipes. Je vous explique ce qui s&apos;est passé avec
+          des mots simples, et je ne remplace une pièce que si c&apos;est vraiment nécessaire.
+        </SectionHeading>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-8 items-start">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -49,14 +51,10 @@ export default function Depannage() {
 
           {latest.length > 0 && (
             <div className="rounded-3xl bg-white p-6 sm:p-8 border border-stone-200 shadow-[0_24px_48px_-32px_rgba(0,0,0,0.3)] lg:rotate-[0.6deg]">
-              <div className="flex items-center justify-between mb-1">
-                <h3 className="font-display text-[22px] font-bold tracking-tight text-ink">Mon carnet d&apos;interventions</h3>
-                <span className="relative flex h-2.5 w-2.5" aria-hidden>
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-forest/50" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-forest" />
-                </span>
-              </div>
-              <p className="text-[14px] text-stone-500 mb-5">Les dernières, sans noms, par respect pour mes clients.</p>
+              <h3 className="font-display text-[22px] font-bold tracking-tight text-ink mb-1">Mon carnet d&apos;interventions</h3>
+              <p className="text-[14px] text-stone-500 mb-5">
+                {latest.length > 1 ? "Les dernières" : "La dernière"}, sans noms, par respect pour mes clients.
+              </p>
 
               <ol className="space-y-0">
                 {latest.map((item) => (

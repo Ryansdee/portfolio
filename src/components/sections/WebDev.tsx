@@ -1,4 +1,5 @@
 import { Check } from "lucide-react"
+import SectionHeading from "@/components/ui/SectionHeading"
 
 const offers = [
   {
@@ -35,16 +36,14 @@ export default function WebDev() {
   return (
     <section id="web" className="scroll-mt-16 py-20 sm:py-24">
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
-        <div className="max-w-2xl mb-12">
-          <p className="font-display text-[16px] font-semibold text-clay mb-3">Sites web</p>
-          <h2 className="font-display text-[36px] sm:text-[48px] leading-[1.05] font-bold tracking-[-0.025em] text-ink mb-5">
-            Un site qui travaille pour vous, pas l&apos;inverse.
-          </h2>
-          <p className="text-[18px] leading-relaxed text-stone-700">
-            Je m&apos;occupe de tout : conception, développement, mise en ligne. Vous gardez la main
-            sur votre contenu, et vous avez quelqu&apos;un à appeler si besoin.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrow="Sites web"
+          title="Un site qui travaille pour vous, pas l'inverse."
+          className="max-w-2xl mb-12"
+        >
+          Je m&apos;occupe de tout : conception, développement, mise en ligne. Vous gardez la main
+          sur votre contenu, et vous avez quelqu&apos;un à appeler si besoin.
+        </SectionHeading>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-16">
           {offers.map((o, i) => (
@@ -84,7 +83,7 @@ export default function WebDev() {
               <p className="font-display text-[18px] font-semibold mb-4">L&apos;IA m&apos;aide pour</p>
               <ul className="space-y-3 text-[15px] text-white/85">
                 {iaDoes.map((t) => (
-                  <li key={t} className="flex gap-2.5"><span className="text-sun">→</span>{t}</li>
+                  <li key={t} className="flex gap-2.5"><span className="text-sun" aria-hidden>→</span>{t}</li>
                 ))}
               </ul>
             </div>

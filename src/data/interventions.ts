@@ -2,7 +2,7 @@
  * Dernières interventions de dépannage affichées sur la page d'accueil.
  *
  * Pour en ajouter une : copie un bloc, mets-le EN HAUT de la liste, puis push.
- * Seules les 6 plus récentes sont affichées.
+ * Seules les 5 plus récentes sont affichées.
  *
  * Pas de nom, d'adresse ni de prix : juste ce qui a été fait.
  */

@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState, useEffect, useRef } from "react"
+import { useActionState } from "react"
 import { sendContactRequest, type ContactState } from "@/app/actions/contact"
 import { CONTACT_SUBJECTS } from "@/lib/options"
 import { buttonClass, honeypotClass, inputClass, labelClass } from "./styles"
@@ -9,12 +9,6 @@ const initialState: ContactState = { status: "idle" }
 
 export default function ContactForm() {
   const [state, formAction, pending] = useActionState(sendContactRequest, initialState)
-  const formRef = useRef<HTMLFormElement>(null)
-
-  useEffect(() => {
-    if (state.status === "success") formRef.current?.reset()
-  }, [state])
-
   if (state.status === "success") {
     return (
       <div className="rounded-2xl bg-mint p-6 sm:p-8" role="status">
@@ -28,7 +22,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form ref={formRef} action={formAction} className="flex flex-col gap-5" noValidate={false}>
+    <form action={formAction} className="flex flex-col gap-5">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="c-name" className={labelClass}>Nom</label>
@@ -52,7 +46,7 @@ export default function ContactForm() {
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="c-phone" className={labelClass}>
-            Téléphone <span className="text-stone-400">(facultatif)</span>
+            Téléphone <span className="text-stone-500">(facultatif)</span>
           </label>
           <input id="c-phone" name="phone" type="tel" maxLength={40} autoComplete="tel" className={inputClass} />
         </div>

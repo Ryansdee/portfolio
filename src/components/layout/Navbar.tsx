@@ -1,18 +1,26 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Menu, X } from "lucide-react"
 
 const links = [
   { label: "Sites web", href: "/#web" },
-  { label: "Dépannage", href: "/#depannage" },
   { label: "Réalisations", href: "/#projets" },
+  { label: "Tarifs", href: "/#tarifs" },
+  { label: "Dépannage", href: "/#depannage" },
   { label: "Avis", href: "/#avis" },
 ]
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [open])
 
   return (
     <header className="sticky top-0 z-50 bg-paper/90 backdrop-blur border-b border-stone-200/70">
@@ -45,6 +53,7 @@ export default function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={open}
+            aria-controls="mobile-menu"
             className="md:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-cream"
           >
             {open ? <X size={20} /> : <Menu size={20} />}
@@ -53,7 +62,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="md:hidden border-t border-stone-200 bg-paper">
+        <div id="mobile-menu" className="md:hidden border-t border-stone-200 bg-paper">
           <div className="max-w-6xl mx-auto px-5 py-3 flex flex-col">
             {links.map((l) => (
               <Link

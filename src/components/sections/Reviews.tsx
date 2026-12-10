@@ -1,10 +1,11 @@
 import Link from "next/link"
 import { Star } from "lucide-react"
 import type { Review } from "@/lib/reviews"
+import SectionHeading from "@/components/ui/SectionHeading"
 
 function Stars({ value }: { value: number }) {
   return (
-    <span className="flex gap-0.5" aria-label={`${value} sur 5`}>
+    <span className="flex gap-0.5" role="img" aria-label={`Note : ${value} sur 5`}>
       {[1, 2, 3, 4, 5].map((n) => (
         <Star key={n} size={17} className={n <= value ? "fill-sun text-sun" : "fill-stone-200 text-stone-200"} />
       ))}
@@ -19,17 +20,15 @@ export default function Reviews({ reviews }: { reviews: Review[] }) {
     <section id="avis" className="scroll-mt-16 py-20 sm:py-24">
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
-          <div>
-            <p className="font-display text-[16px] font-semibold text-clay mb-3">Avis clients</p>
-            <h2 className="font-display text-[36px] sm:text-[48px] leading-[1.05] font-bold tracking-[-0.025em] text-ink">
-              Ils m&apos;ont fait confiance
-            </h2>
-          </div>
+          <SectionHeading
+            eyebrow="Avis clients"
+            title={reviews.length ? "Ils m'ont fait confiance" : "Ce qu'en disent mes clients"}
+          />
           {average !== null && (
             <p className="flex items-center gap-2 text-[16px] text-stone-700">
               <Star size={20} className="fill-sun text-sun" />
               <strong className="text-ink">{average.toLocaleString("fr-BE", { maximumFractionDigits: 1 })}/5</strong>
-              sur {reviews.length} avis
+              sur {reviews.length} avis vérifiés
             </p>
           )}
         </div>

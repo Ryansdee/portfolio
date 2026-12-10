@@ -76,7 +76,7 @@ export default async function ModerationPage({
       <div className="flex flex-wrap gap-3">
         {status !== "published" && (
           <form action={publish}>
-            <button className="text-[15px] font-medium font-semibold bg-forest text-white px-6 py-3 rounded-full hover:bg-forest-deep">
+            <button className="text-[15px] font-semibold bg-forest text-white px-6 py-3 rounded-full hover:bg-forest-deep">
               Publier sur le site
             </button>
           </form>

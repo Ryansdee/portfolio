@@ -26,7 +26,7 @@ export default function ReviewForm({ defaultService }: { defaultService?: string
     <form action={formAction} className="flex flex-col gap-6">
       <fieldset>
         <legend className={`${labelClass} mb-2`}>Votre note</legend>
-        <div className="flex gap-1" role="radiogroup">
+        <div className="flex gap-1">
           {[1, 2, 3, 4, 5].map((n) => (
             <label
               key={n}
@@ -72,7 +72,7 @@ export default function ReviewForm({ defaultService }: { defaultService?: string
         </div>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="r-context" className={labelClass}>
-            Activité ou ville <span className="text-stone-400">(facultatif)</span>
+            Activité ou ville <span className="text-stone-500">(facultatif)</span>
           </label>
           <input id="r-context" name="context" maxLength={80} placeholder="Fleuriste, Namur" className={inputClass} />
         </div>

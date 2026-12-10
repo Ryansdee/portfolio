@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
+import SectionHeading from "@/components/ui/SectionHeading"
 
 type Project = {
   title: string
@@ -17,7 +18,6 @@ const projects: Project[] = [
     client: "Institut de beauté, Ixelles",
     year: "2026",
     description: "Prise de rendez-vous par soin. La gérante gère seule ses disponibilités, ses tarifs et ses promotions.",
-    // Ajoute /public/projects/palki.png puis décommente :
     image: "/projects/palki.png",
     url: "https://palki-beauty.netlify.app/",
   },
@@ -52,13 +52,8 @@ export default function Projects() {
     <section id="projets" className="scroll-mt-16 py-20 sm:py-24 bg-cream">
       <div className="max-w-6xl mx-auto px-5 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
-          <div>
-            <p className="font-display text-[16px] font-semibold text-clay mb-3">Réalisations</p>
-            <h2 className="font-display text-[36px] sm:text-[48px] leading-[1.05] font-bold tracking-[-0.025em] text-ink">
-              Quelques sites en ligne
-            </h2>
-          </div>
-          <p className="text-[16px] text-stone-600 max-w-[34ch]">Cliquez pour les visiter, ils tournent tous en ce moment.</p>
+          <SectionHeading eyebrow="Réalisations" title="Quelques sites en ligne" />
+          <p className="text-[16px] text-stone-600 max-w-[34ch]">Chaque carte ouvre le site dans un nouvel onglet.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -68,7 +63,8 @@ export default function Projects() {
               href={p.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block rounded-3xl bg-white p-3 border border-stone-200 hover:border-stone-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-28px_rgba(0,0,0,0.35)] transition"
+              aria-label={`${p.title}, ${p.client} (ouvre le site dans un nouvel onglet)`}
+              className="group block rounded-3xl bg-white p-3 border border-stone-200 hover:border-stone-300 motion-safe:hover:-translate-y-1 hover:shadow-[0_24px_48px_-28px_rgba(0,0,0,0.35)] transition"
             >
               <div className="relative aspect-[16/10] rounded-[18px] overflow-hidden bg-forest">
                 {p.image ? (
@@ -77,7 +73,7 @@ export default function Projects() {
                     alt={`Capture du site ${p.title}`}
                     fill
                     sizes="(min-width: 768px) 50vw, 100vw"
-                    className="object-cover object-top group-hover:scale-[1.02] transition duration-500"
+                    className="object-cover object-top motion-safe:group-hover:scale-[1.02] transition duration-500"
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center">
